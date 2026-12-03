@@ -1,0 +1,28 @@
+---
+import '@fontsource-variable/noto-sans-thai';
+import '@fontsource-variable/noto-serif-thai';
+import '../styles/global.css';
+import { districts, categories } from '../data/taxonomy';
+---
+<html lang="th"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Nakhon Phanom One Stop Destination</title>
+<meta name="description" content="ศูนย์กลางข้อมูลจังหวัดนครพนม ครอบคลุม 12 อำเภอ"/></head>
+<body class="m-0">
+<header class="bg-navy text-ivory px-6 py-16 md:py-28">
+  <div class="mx-auto max-w-5xl">
+    <h1 class="font-serif text-4xl md:text-6xl leading-tight max-w-3xl">ค้นหา เชื่อมต่อ ประชาสัมพันธ์ และเติบโตไปกับนครพนม</h1>
+    <p class="mt-6 max-w-xl text-lg text-softgray">ศูนย์กลางข้อมูลจังหวัดนครพนมสำหรับนักท่องเที่ยว คนในพื้นที่ และผู้ประกอบการ</p>
+    <label class="mt-10 block max-w-xl"><span class="sr-only">ค้นหา</span>
+      <input disabled placeholder="ระบบค้นหาจะเปิดใช้งานในเฟสถัดไป" class="w-full rounded-md bg-ivory/10 border border-gold px-4 py-3 text-ivory placeholder:text-softgray"/></label>
+  </div>
+</header>
+<main class="mx-auto max-w-5xl px-6 py-14 space-y-14">
+  <section><h2 class="font-serif text-2xl">12 อำเภอ</h2>
+    <ul class="mt-4 flex flex-wrap gap-3">{districts.map(([s,th,en]) => <li class="border-b-2 border-mekong pb-1" title={en}>{th}</li>)}</ul></section>
+  <section><h2 class="font-serif text-2xl">12 หมวดหมู่</h2>
+    <ul class="mt-4 grid gap-x-8 gap-y-2 sm:grid-cols-2 md:grid-cols-3">{categories.map(([s,th,en]) => <li title={en}>{th}</li>)}</ul></section>
+  <section class="bg-softgray p-6 rounded-md"><h2 class="font-serif text-xl">สถานะข้อมูล</h2>
+    <p class="mt-2">ยังไม่มีข้อมูลสถานที่ในระบบ ข้อมูลทุกรายการจะต้องมีแหล่งที่มาและวันที่ตรวจสอบก่อนเผยแพร่</p></section>
+</main>
+<footer class="px-6 py-8 text-sm text-center">Discover • Connect • Promote • Grow</footer>
+</body></html>

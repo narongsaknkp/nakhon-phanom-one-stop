@@ -1,0 +1,10 @@
+@import "tailwindcss";
+@theme {
+  --color-navy: #0B1F3A; --color-mekong: #1F6FA8; --color-gold: #C9A24B;
+  --color-ivory: #FAF7F0; --color-softgray: #E6E8EB;
+  --font-sans: "Noto Sans Thai Variable", system-ui, sans-serif;
+  --font-serif: "Noto Serif Thai Variable", Georgia, serif;
+}
+html { background: var(--color-ivory); color: var(--color-navy); font-family: var(--font-sans); }
+:focus-visible { outline: 3px solid var(--color-gold); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
