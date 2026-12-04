@@ -1,0 +1,14 @@
+---
+import { resolveImage } from '../data/images';
+interface Props { id: string; sizes?: string; eager?: boolean; crop?: string; class?: string; alt?: string; chip?: boolean }
+const { id, sizes = '(min-width:1100px) 380px, (min-width:700px) 45vw, 92vw', eager = false, crop, class: cls = '', alt, chip = true } = Astro.props;
+const img = resolveImage(id);
+const style = crop ? `object-position:${crop}` : undefined;
+---
+<span class={`media ${cls}`} data-kind={img.kind}>
+  <img src={img.src} srcset={img.srcset} sizes={img.srcset ? sizes : undefined} width={img.width} height={img.height}
+    alt={img.kind === 'placeholder' ? '' : (alt ?? img.alt)} aria-hidden={img.kind === 'placeholder' ? 'true' : undefined}
+    loading={eager ? 'eager' : 'lazy'} decoding="async" fetchpriority={eager ? 'high' : undefined} style={style} />
+  {chip && img.kind === 'placeholder' && <span class="chip chip-ph">ภาพประกอบชั่วคราว</span>}
+  {chip && img.pending && <span class="chip chip-pending">PREVIEW · License Pending</span>}
+</span>

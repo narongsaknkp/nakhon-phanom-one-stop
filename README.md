@@ -1,31 +1,26 @@
-# NAKHON PHANOM ONE STOP DESTINATION
+# NAKHON PHANOM ONE STOP DESTINATION — V3
 
-Discover • Connect • Promote • Grow.
-A premium business-discovery platform for local businesses, shops and services across Nakhon Phanom.
+Discover • Connect • Promote • Grow. Premium business-discovery platform for Nakhon Phanom.
+Astro (static) + Tailwind v4 + Supabase (read-only, existing project) — zero-cost stack, no paid APIs.
 
-## Phase 1 design direction
+## คำสั่ง
+| คำสั่ง | ทำอะไร |
+|---|---|
+| `npm install` | ติดตั้ง |
+| `npm run build` | **Production** — ใช้เฉพาะภาพที่ Cleared + ภาพประกอบต้นฉบับ, รัน License Guard |
+| `npm run dev` | พัฒนาในเครื่อง (โหมด Preview: แสดงภาพ License Pending ถ้ามีโฟลเดอร์ `pending-license/`) |
+| `npm run dev:production` | พัฒนาโดยจำลอง Production |
+| `npm run build:preview` | build สำหรับดูภาพถ่ายจริงเท่านั้น **ห้าม Deploy** |
 
-- Visual direction: Luxury Premium Marketplace × Modern Global Business Platform (A+B)
-- Palette: Deep Navy `#0B1F3A`, Mekong Blue `#1F6FA8`, Warm Gold `#C9A24B`, Ivory `#FAF7F0`
-- Mobile-first responsive layout, Thai-first typography, business category discovery and district navigation
-- The current homepage contains the approved 12 districts and 12 categories. No fictitious business listings, ratings, opening hours, reviews or photos are included.
-- Search currently filters the published category and district taxonomy only. Business search and listings will be connected when verified business records are available in Supabase.
-- Business Owner Portal is presented as coming soon; registration and paid plans are not enabled.
+ENV: คัดลอก `.env.example` → `.env` (ค่าเดิม ไม่เปลี่ยน). ห้ามตั้ง `PUBLIC_IMAGE_MODE=preview` บน Production.
 
-## Zero-cost stack
+## ระบบภาพ
+- `src/data/image-manifest.json` = แหล่งข้อมูลภาพทั้งหมด (สถานที่ สิทธิ์ เครดิต การใช้งาน)
+- ภาพที่ `license_status != "Cleared"` จะ **ไม่ถูกอ้างอิง/ไม่ถูกคัดลอก** ลง Production — ใช้ `public/images/placeholders/*.svg` (งานต้นฉบับ สร้างด้วย `scripts/make-placeholders.py`)
+- ดู `docs/PENDING-LICENSE-LIST.md` สำหรับขั้นตอนเปลี่ยนภาพเป็นใช้งานจริง
 
-Astro static output + Tailwind CSS + Supabase Free + GitHub Free + Cloudflare/Netlify static hosting.
-No paid APIs, payment processing or billing integrations are enabled.
+## เอกสาร
+`docs/IMAGE-USAGE-REPORT.md` · `PENDING-LICENSE-LIST.md` · `FILES-CHANGED.md` · `TEST-REPORT.md` · `DEPLOY.md` · `OPEN-ITEMS.md`
 
-## Local development
-
-1. Copy `.env.example` to `.env`.
-2. Run `npm install`.
-3. Run `npm run dev`.
-4. Run `npm run build` before deployment.
-
-Database: run `supabase/schema.sql` once in Supabase SQL Editor when ready. Keep all service-role keys and database passwords out of the repository. Only the public/publishable key belongs in browser-side configuration.
-
-## Deployment
-
-Deploy the contents of this project using the existing hosting workflow. Preserve the current Supabase project and environment variables. This archive changes the homepage presentation and styling; it does not replace the database schema or change authentication, hosting, or DNS configuration.
+## ฐานข้อมูล
+`supabase/schema.sql` ไม่เปลี่ยน (อ่านอย่างเดียวจากเว็บ; เฉพาะ `is_published = true`). ไม่มีบริการเสียเงิน ไม่มี service-role key ใน repo.

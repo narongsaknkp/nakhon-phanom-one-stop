@@ -1,108 +1,184 @@
 ---
-import '@fontsource-variable/noto-sans-thai';
-import '@fontsource-variable/noto-serif-thai';
-import '../styles/global.css';
+import Base from '../layouts/Base.astro';
+import Img from '../components/Img.astro';
 import { districts, categories } from '../data/taxonomy';
-const categoryIcons = ['🍽️','☕','🔥','🛏️','📍','🛍️','🚐','✚','🧰','🎉','🌿','🧭'];
-const categoryDescriptions = [
-  'ร้านอร่อยและเมนูท้องถิ่น','คาเฟ่ เบเกอรี่ และเครื่องดื่ม','บุฟเฟต์ หมูกระทะ และปิ้งย่าง','โรงแรม รีสอร์ต และที่พัก','แลนด์มาร์กและจุดหมายที่น่าสนใจ','ตลาด ร้านค้า และของฝาก','รถเช่า รถโดยสาร และการเดินทาง','สถานพยาบาลและบริการสุขภาพ','บริการและผู้เชี่ยวชาญในพื้นที่','งานประเพณีและกิจกรรมชุมชน','กิจกรรมสำหรับทุกวัยและไลฟ์สไตล์','ข้อมูลจำเป็นสำหรับการเดินทาง'
+import { categoryMeta } from '../data/category-meta';
+import { featuredPlaces } from '../data/featured-places';
+import { resolveHero, resolveImage } from '../data/images';
+
+const hero = resolveHero();
+const districtPhoto: Record<string, { id: string; crop?: string }> = {
+  'mueang-nakhon-phanom': { id: 'phaya-si-sattanakharat-plaza-aerial', crop: 'center 35%' },
+  'that-phanom': { id: 'phra-that-phanom-gate-02', crop: 'center 40%' },
+};
+const statuses = [
+  ['verified', 'Verified', 'ตรวจสอบข้อมูลกับแหล่งที่มาแล้ว และมีวันที่ตรวจสอบล่าสุดกำกับ'],
+  ['updated_from_source', 'Updated from Source', 'อัปเดตจากแหล่งข้อมูลต้นทางที่ระบุไว้ อาจยังไม่ได้ตรวจซ้ำโดยทีมงาน'],
+  ['pending_verification', 'Pending Verification', 'ข้อมูลรอการตรวจสอบ โปรดยืนยันกับธุรกิจโดยตรงก่อนเดินทาง'],
+  ['community_submitted', 'Community Submitted', 'ข้อมูลที่ชุมชนหรือผู้ประกอบการส่งเข้ามา และยังไม่ผ่านการตรวจสอบ'],
 ];
 ---
-<!doctype html>
-<html lang="th">
-<head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="theme-color" content="#0b1f3a" />
-  <title>NAKHON PHANOM ONE STOP DESTINATION | Discover Local Businesses</title>
-  <meta name="description" content="ค้นพบธุรกิจ ร้านค้า และบริการในจังหวัดนครพนม รวมข้อมูล 12 อำเภอ 12 หมวดหมู่ บนแพลตฟอร์มเดียว" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-</head>
-<body>
-  <div class="announcement"><span class="announcement-dot"></span> LOCAL BUSINESSES · LOCAL DISCOVERIES · ONE DESTINATION</div>
-  <header class="site-header">
-    <a class="brand" href="#top" aria-label="Nakhon Phanom One Stop หน้าแรก">
-      <span class="brand-mark"><span>NP</span></span>
-      <span class="brand-copy"><strong>NAKHON PHANOM</strong><small>ONE STOP DESTINATION</small></span>
-    </a>
-    <nav class="desktop-nav" aria-label="เมนูหลัก">
-      <a href="#categories">หมวดหมู่ธุรกิจ</a><a href="#districts">ค้นหาตามอำเภอ</a><a href="#about">เกี่ยวกับแพลตฟอร์ม</a>
-    </nav>
-    <a class="owner-link" href="#business-owner">สำหรับผู้ประกอบการ <span>↗</span></a>
-    <button class="menu-toggle" aria-label="เปิดเมนู" aria-expanded="false">☰</button>
-  </header>
+<Base active="home">
+  <Fragment slot="head">
+    <link rel="preload" as="image" href={hero.mobile} media="(max-width: 767px)" fetchpriority="high" />
+    <link rel="preload" as="image" href={hero.desktop} media="(min-width: 768px)" fetchpriority="high" />
+  </Fragment>
 
-  <main id="top">
-    <section class="hero">
-      <div class="hero-grain"></div><div class="hero-orbit orbit-one"></div><div class="hero-orbit orbit-two"></div>
-      <div class="hero-inner">
-        <div class="hero-copy">
-          <div class="eyebrow"><span></span> THE LOCAL BUSINESS DISCOVERY PLATFORM</div>
-          <p class="hero-kicker">Discover Nakhon Phanom</p>
-          <h1>ทุกธุรกิจที่น่าสนใจ<br/><em>เริ่มต้นค้นพบ</em> ที่นี่</h1>
-          <p class="hero-description">เชื่อมต่อคุณกับร้านค้า ธุรกิจ และบริการท้องถิ่นทั่วนครพนม<br class="desktop-only"/> ค้นหาสิ่งที่ใช่ รู้จักคนในพื้นที่ และเติบโตไปด้วยกัน</p>
-          <div class="hero-actions"><a class="button button-gold" href="#categories">สำรวจธุรกิจ <span>→</span></a><a class="text-link" href="#districts">ค้นหาตามพื้นที่ <span>↗</span></a></div>
-          <div class="hero-proof"><span class="proof-line"></span><span>12 อำเภอ</span><i>·</i><span>12 หมวดหมู่</span><i>·</i><span>แพลตฟอร์มเพื่อธุรกิจท้องถิ่น</span></div>
-        </div>
-        <div class="hero-art" aria-label="กราฟิกแสดงแนวคิดการเชื่อมต่อธุรกิจในนครพนม">
-          <div class="art-frame"><div class="art-topline"><span>LOCAL CONNECTIONS</span><span>EST. 2026</span></div><div class="art-monogram">NP<span>.</span></div><div class="art-caption"><span>DISCOVER</span><span class="art-caption-rule"></span><span>CONNECT</span></div><div class="art-coordinate">17°24' N<br/>104°46' E</div><div class="art-stamp">ONE<br/>STOP</div></div>
-          <div class="floating-note note-top"><span class="note-icon">✳</span><span><b>Local first</b><small>สนับสนุนธุรกิจในพื้นที่</small></span></div>
-          <div class="floating-note note-bottom"><span class="note-icon">↗</span><span><b>Grow together</b><small>เติบโตไปด้วยกัน</small></span></div>
+  <!-- HERO -->
+  <section class="hero" aria-labelledby="hero-title">
+    <picture class="hero-media">
+      <source media="(max-width: 767px)" srcset={hero.mobile} width={hero.mw} height={hero.mh} />
+      <img src={hero.desktop} width={hero.dw} height={hero.dh} alt={hero.kind === 'photo' ? hero.alt : ''} fetchpriority="high" decoding="async" />
+    </picture>
+    <div class="hero-inner">
+      <div class="hero-copy">
+        <div class="eyebrow">THE LOCAL BUSINESS DISCOVERY PLATFORM</div>
+        <p class="hero-kicker">Discover Nakhon Phanom</p>
+        <h1 id="hero-title">ทุกธุรกิจที่น่าสนใจ<br /><em>เริ่มต้นค้นพบ</em>ที่นี่</h1>
+        <p class="hero-desc">เชื่อมต่อคุณกับร้านค้า ธุรกิจ และบริการท้องถิ่นทั่วนครพนม</p>
+        <div class="hero-actions">
+          <a class="btn btn-gold" href="#categories">สำรวจธุรกิจ <span aria-hidden="true">→</span></a>
+          <a class="btn btn-ghost" href="#districts">ค้นหาตามพื้นที่</a>
         </div>
       </div>
-      <div class="hero-bottom"><span>THAILAND · NAKHON PHANOM</span><span>DISCOVER · CONNECT · PROMOTE · GROW</span></div>
-    </section>
+    </div>
+    {hero.kind === 'placeholder' && <span class="hero-credit">ภาพประกอบชั่วคราว</span>}
+    {hero.pending && <span class="hero-credit">PREVIEW · ภาพ License Pending</span>}
+  </section>
 
-    <section class="search-band" aria-label="ค้นหาธุรกิจ">
-      <div class="search-intro"><span class="section-overline">FIND WHAT YOU NEED</span><h2>กำลังมองหาอะไรอยู่?</h2></div>
-      <form class="search-box" id="directory-search"><span class="search-symbol">⌕</span><input id="search-input" type="search" placeholder="ค้นหาหมวดหมู่หรืออำเภอ เช่น คาเฟ่, ธาตุพนม" aria-label="ค้นหาหมวดหมู่หรืออำเภอ"/><button type="submit" aria-label="ค้นหา">ค้นหา <span>→</span></button></form>
-      <p class="search-hint" id="search-hint">ค้นหาจาก 12 หมวดหมู่ และ 12 อำเภอ · ข้อมูลรายชื่อธุรกิจจะทยอยเปิดให้บริการ</p>
-    </section>
-
-    <section class="section categories-section" id="categories">
-      <div class="section-heading"><div><span class="section-overline">EXPLORE BY CATEGORY</span><h2>ค้นพบธุรกิจในแบบที่คุณต้องการ</h2><p>เลือกหมวดหมู่เพื่อเริ่มต้นสำรวจบริการและธุรกิจในนครพนม</p></div><span class="section-index">01 <i>/</i> 04</span></div>
-      <div class="category-grid" id="category-grid">
-        {categories.map(([slug, th, en], index) => <a class="category-card" href={`#districts`} data-search={`${th} ${en} ${slug}`}>
-          <span class="category-number">{String(index + 1).padStart(2,'0')}</span><span class="category-icon">{categoryIcons[index]}</span><span class="category-title">{th}</span><span class="category-description">{categoryDescriptions[index]}</span><span class="category-arrow">↗</span>
-        </a>)}
+  <!-- DISCOVER -->
+  <section class="discover" id="discover" aria-labelledby="discover-title">
+    <div class="wrap">
+      <div class="discover-card">
+        <div class="eyebrow">FIND WHAT YOU NEED</div>
+        <h2 id="discover-title">กำลังมองหาอะไรอยู่?</h2>
+        <form class="search-form" id="search-form" role="search">
+          <div class="field">
+            <label for="search-input">ค้นหา</label>
+            <input class="input" id="search-input" type="search" placeholder="เช่น คาเฟ่, ธาตุพนม, ชื่อธุรกิจ" autocomplete="off" />
+          </div>
+          <div class="search-row">
+            <div class="field">
+              <label for="filter-category">หมวดหมู่</label>
+              <select class="select" id="filter-category"><option value="">ทุกหมวดหมู่</option>{categories.map(([s, th]) => <option value={s}>{th}</option>)}</select>
+            </div>
+            <div class="field">
+              <label for="filter-district">อำเภอ</label>
+              <select class="select" id="filter-district"><option value="">ทุกอำเภอ</option>{districts.map(([s, th]) => <option value={s}>{th}</option>)}</select>
+            </div>
+          </div>
+          <button class="btn btn-navy" type="submit">ค้นหา <span aria-hidden="true">→</span></button>
+        </form>
+        <div class="search-meta"><span id="search-hint" aria-live="polite">ค้นหาจาก 12 หมวดหมู่ และ 12 อำเภอ · รายชื่อธุรกิจจะแสดงเมื่อมีข้อมูลที่ตรวจสอบแล้ว</span><span class="soon-chip">ใกล้ฉัน · เร็ว ๆ นี้</span></div>
+        <div class="results" id="results" aria-live="polite">
+          <div class="results-grid" id="results-grid"></div>
+          <div class="empty-state" id="results-empty">
+            <svg class="empty-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6-5.2-6-10a6 6 0 1 1 12 0c0 4.8-6 10-6 10z" /><circle cx="12" cy="11" r="2" /></svg>
+            <h3 id="empty-title">ระบบกำลังเปิดรับข้อมูลธุรกิจ</h3>
+            <p id="empty-text">ขณะนี้ยังไม่มีรายการธุรกิจที่ผ่านการตรวจสอบและพร้อมเผยแพร่ เราจะเพิ่มรายการเมื่อข้อมูลมีแหล่งที่มาและผ่านการตรวจสอบแล้วเท่านั้น</p>
+          </div>
+        </div>
       </div>
-      <p class="empty-filter" id="category-empty" hidden>ไม่พบหมวดหมู่ที่ตรงกับคำค้น ลองใช้คำอื่นได้เลย</p>
-    </section>
+    </div>
+  </section>
 
-    <section class="district-section" id="districts">
-      <div class="district-inner"><div class="district-copy"><span class="section-overline light">EXPLORE BY LOCATION</span><h2>นครพนม<br/><em>12 อำเภอ</em> ในมุมที่คุณยังไม่เคยรู้จัก</h2><p>เลือกพื้นที่ที่คุณสนใจ เพื่อค้นหาธุรกิจและบริการใกล้ตัว เมื่อข้อมูลพร้อมให้บริการ</p><div class="district-stat"><strong>12</strong><span>อำเภอ<br/>ทั่วจังหวัดนครพนม</span></div></div>
-        <div class="district-list">{districts.map(([slug, th, en], index) => <a href="#categories" class="district-item" data-search={`${th} ${en} ${slug}`}><span class="district-no">{String(index + 1).padStart(2,'0')}</span><span class="district-name">{th}</span><span class="district-en">{en}</span><span class="district-arrow">↗</span></a>)}</div>
+  <!-- FEATURED PLACES -->
+  <section class="section" id="places" aria-labelledby="places-title">
+    <div class="wrap">
+      <div class="section-head"><div class="eyebrow">FEATURED PLACES</div><h2 id="places-title">สถานที่สำคัญของนครพนม</h2><p>จุดหมายที่เป็นเอกลักษณ์ของจังหวัด ตั้งแต่ริมแม่น้ำโขงไปจนถึงปูชนียสถานสำคัญ</p></div>
+      <div class="places-grid">
+        {featuredPlaces.map((p, i) => (
+          <article class={`place-card${i === 0 ? ' feature' : ''}`}>
+            <Img id={p.imageId} crop={p.crop} sizes={i === 0 ? '(min-width:900px) 45vw, 92vw' : '(min-width:900px) 31vw, (min-width:640px) 45vw, 92vw'} />
+            <div class="place-body">
+              <span class="place-district">อ.{p.district_th}</span>
+              <h3>{p.name_th}</h3>
+              <p>{p.summary}</p>
+              <a class="place-cta stretch" href={`/places/${p.slug}/`}>ดูรายละเอียด <span aria-hidden="true">→</span></a>
+            </div>
+          </article>
+        ))}
       </div>
-    </section>
+      <p class="notice">ข้อมูลสถานที่เป็นข้อมูลโดยสรุป สถานะ Pending Verification — โปรดตรวจสอบเวลาเปิด–ปิดและข้อปฏิบัติกับแหล่งข้อมูลทางการก่อนเดินทาง</p>
+    </div>
+  </section>
 
-    <section class="trust-section" id="about"><div class="trust-heading"><span class="section-overline">BUILT ON TRUST</span><h2>แพลตฟอร์มที่ให้ความสำคัญ<br/>กับข้อมูลที่เชื่อถือได้</h2><p>เราให้ความสำคัญกับความถูกต้องและความโปร่งใส เพื่อให้ผู้ใช้ค้นพบธุรกิจได้อย่างมั่นใจ</p></div><div class="trust-points"><article><span class="trust-icon">✓</span><div><h3>ข้อมูลมีที่มา</h3><p>ระบุแหล่งข้อมูลและวันที่ตรวจสอบของแต่ละรายการ</p></div></article><article><span class="trust-icon">◎</span><div><h3>สถานะชัดเจน</h3><p>แสดงสถานะการตรวจสอบ ไม่สร้างคะแนนหรือรีวิวขึ้นเอง</p></div></article><article><span class="trust-icon">⌂</span><div><h3>เติบโตจากท้องถิ่น</h3><p>เปิดพื้นที่ให้ผู้ประกอบการมีส่วนร่วมกับแพลตฟอร์ม</p></div></article></div></section>
+  <!-- CATEGORIES -->
+  <section class="section categories" id="categories" aria-labelledby="cat-title">
+    <div class="wrap">
+      <div class="section-head"><div class="eyebrow">EXPLORE BY CATEGORY</div><h2 id="cat-title">ค้นพบธุรกิจในแบบที่คุณต้องการ</h2><p>เลือกหมวดหมู่เพื่อกรองรายการธุรกิจและบริการในนครพนม</p></div>
+      <div class="cat-grid" id="category-grid">
+        {categories.map(([slug, th, en], i) => (
+          <button type="button" class="cat-card" data-slug={slug} data-search={`${th} ${en} ${slug}`} aria-label={`${th} — กรองธุรกิจตามหมวดหมู่`}>
+            <span class="cat-no" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+            <span class="cat-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d={categoryMeta[i].icon} /></svg></span>
+            <span class="cat-title">{th}</span>
+            <span class="cat-desc">{categoryMeta[i].desc}</span>
+            <span class="cat-arrow" aria-hidden="true">ดูหมวดนี้ →</span>
+          </button>
+        ))}
+      </div>
+      <p class="notice" id="category-empty" hidden>ไม่พบหมวดหมู่ที่ตรงกับคำค้น ลองใช้คำอื่นได้เลย</p>
+    </div>
+  </section>
 
-    <section class="owner-cta" id="business-owner"><div class="owner-ornament">NP<span>.</span></div><div class="owner-content"><span class="section-overline light">FOR LOCAL BUSINESS OWNERS</span><h2>ธุรกิจของคุณ<br/><em>ควรถูกค้นพบ</em></h2><p>พื้นที่ดิจิทัลสำหรับธุรกิจท้องถิ่น เพื่อเพิ่มโอกาสให้ลูกค้าค้นพบและติดต่อคุณได้ง่ายขึ้น</p><span class="coming-soon">BUSINESS OWNER PORTAL · COMING SOON</span></div><div class="owner-side"><span>LET'S GROW</span><strong>TOGETHER.</strong><small>Discover · Connect · Promote · Grow</small></div></section>
-  </main>
+  <!-- DISTRICTS -->
+  <section class="section districts" id="districts" aria-labelledby="dist-title">
+    <div class="wrap">
+      <div class="section-head light"><div class="eyebrow light">EXPLORE BY LOCATION</div><h2 id="dist-title">นครพนม 12 อำเภอ</h2><p>เลือกพื้นที่ที่สนใจเพื่อกรองธุรกิจและบริการใกล้ตัว เมื่อข้อมูลพร้อมให้บริการ</p></div>
+      <div class="district-grid">
+        {districts.map(([slug, th, en], i) => {
+          const dp = districtPhoto[slug];
+          const hasPhoto = dp && resolveImage(dp.id).kind === 'photo';
+          return (
+            <button type="button" class={`district-card${hasPhoto ? ' has-photo' : ''}`} data-slug={slug} data-search={`${th} ${en} ${slug}`} aria-label={`อำเภอ${th} — กรองธุรกิจตามอำเภอ`}>
+              {hasPhoto && <Img id={dp.id} crop={dp.crop} sizes="(min-width:1100px) 280px, 45vw" />}
+              <span class="district-no" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+              <span class="district-name">{th}</span>
+              <span class="district-en">{en}</span>
+            </button>
+          );
+        })}
+      </div>
+    </div>
+  </section>
 
-  <footer class="site-footer"><a class="brand footer-brand" href="#top"><span class="brand-mark"><span>NP</span></span><span class="brand-copy"><strong>NAKHON PHANOM</strong><small>ONE STOP DESTINATION</small></span></a><p>แพลตฟอร์มค้นพบธุรกิจและบริการท้องถิ่นจังหวัดนครพนม</p><div class="footer-bottom"><span>© 2026 NAKHON PHANOM ONE STOP DESTINATION</span><span>MADE FOR LOCAL GROWTH IN NAKHON PHANOM, THAILAND</span></div></footer>
+  <!-- TRUST -->
+  <section class="section" id="about" aria-labelledby="trust-title">
+    <div class="wrap">
+      <div class="section-head"><div class="eyebrow">BUILT ON TRUST</div><h2 id="trust-title">แพลตฟอร์มที่ให้ความสำคัญกับข้อมูลที่เชื่อถือได้</h2><p>ทุกรายการธุรกิจต้องมีแหล่งที่มาและสถานะการตรวจสอบกำกับ เราไม่สร้างคะแนน รีวิว หรือตัวเลขขึ้นเอง</p></div>
+      <div class="trust-grid">
+        <div class="status-list">
+          {statuses.map(([k, label, text]) => (<div class="status-item"><span class={`badge ${k}`}>{label}</span><p>{text}</p></div>))}
+        </div>
+        <aside class="fields-box" aria-label="ข้อมูลที่แสดงกำกับทุกธุรกิจ">
+          <h3>ข้อมูลที่กำกับทุกธุรกิจ</h3>
+          <ul><li>Source Name — ชื่อแหล่งข้อมูล</li><li>Source URL — ลิงก์แหล่งข้อมูล</li><li>Last Verified Date — วันที่ตรวจสอบล่าสุด</li><li>Reviewer — ผู้ตรวจสอบ</li><li>Data Status — สถานะข้อมูล</li></ul>
+          <p>พบข้อมูลไม่ถูกต้อง? <a href="/report/" style="color:#C9A24B;border-bottom:1px solid currentColor">แจ้งแก้ไขข้อมูล</a></p>
+        </aside>
+      </div>
+      <div class="principles">
+        <div class="principle"><h3>ข้อมูลมีที่มา</h3><p>ระบุแหล่งข้อมูลและวันที่ตรวจสอบของแต่ละรายการ</p></div>
+        <div class="principle"><h3>สถานะชัดเจน</h3><p>แสดงสถานะการตรวจสอบตรง ๆ ไม่สร้างคะแนนหรือรีวิวขึ้นเอง</p></div>
+        <div class="principle"><h3>เติบโตจากท้องถิ่น</h3><p>เปิดพื้นที่ให้ผู้ประกอบการมีส่วนร่วมกับแพลตฟอร์ม</p></div>
+      </div>
+    </div>
+  </section>
 
-  <script is:inline>
-    const searchForm = document.getElementById('directory-search');
-    const searchInput = document.getElementById('search-input');
-    const categoryCards = [...document.querySelectorAll('.category-card')];
-    const districtItems = [...document.querySelectorAll('.district-item')];
-    const emptyMessage = document.getElementById('category-empty');
-    const hint = document.getElementById('search-hint');
-    function filterDirectory(value) {
-      const term = value.trim().toLocaleLowerCase('th');
-      let shown = 0;
-      categoryCards.forEach(card => { const match = !term || card.dataset.search.toLocaleLowerCase('th').includes(term); card.hidden = !match; if (match) shown++; });
-      districtItems.forEach(item => { item.hidden = !!term && !item.dataset.search.toLocaleLowerCase('th').includes(term); });
-      emptyMessage.hidden = shown !== 0;
-      hint.textContent = term ? `พบ ${shown} หมวดหมู่ที่ตรงกับคำค้น · ค้นหาได้จากหมวดหมู่และอำเภอ` : 'ค้นหาจาก 12 หมวดหมู่ และ 12 อำเภอ · ข้อมูลรายชื่อธุรกิจจะทยอยเปิดให้บริการ';
-    }
-    searchForm.addEventListener('submit', event => { event.preventDefault(); filterDirectory(searchInput.value); document.getElementById('categories').scrollIntoView({behavior:'smooth'}); });
-    searchInput.addEventListener('input', () => filterDirectory(searchInput.value));
-    const menuButton = document.querySelector('.menu-toggle');
-    const nav = document.querySelector('.desktop-nav');
-    menuButton.addEventListener('click', () => { const open = menuButton.getAttribute('aria-expanded') === 'true'; menuButton.setAttribute('aria-expanded', String(!open)); nav.classList.toggle('nav-open', !open); });
-    nav.querySelectorAll('a').forEach(link => link.addEventListener('click', () => { nav.classList.remove('nav-open'); menuButton.setAttribute('aria-expanded','false'); }));
-  </script>
-</body>
-</html>
+  <!-- OWNER -->
+  <section class="section owner" id="business-owner" aria-labelledby="owner-title">
+    <div class="wrap">
+      <div class="owner-card">
+        <div style="display:grid;gap:18px">
+          <div class="eyebrow light">FOR LOCAL BUSINESS OWNERS</div>
+          <h2 id="owner-title">ธุรกิจของคุณ<br /><em>ควรถูกค้นพบ</em></h2>
+          <p>พื้นที่ดิจิทัลสำหรับผู้ประกอบการนครพนม เพื่อเพิ่มโอกาสให้ลูกค้าค้นพบและติดต่อธุรกิจได้ง่ายขึ้น</p>
+          <span class="coming" role="status">BUSINESS OWNER PORTAL · COMING SOON</span>
+        </div>
+        <ul class="owner-points"><li>ลงทะเบียนและจัดการข้อมูลธุรกิจ — อยู่ระหว่างพัฒนา</li><li>ระบบยืนยันตัวตนผู้ประกอบการ — อยู่ระหว่างพัฒนา</li><li>ขณะนี้ยังไม่เปิดรับลงทะเบียนและไม่มีค่าใช้จ่าย</li></ul>
+      </div>
+    </div>
+  </section>
+
+  <script>import '../scripts/discovery';</script>
+</Base>

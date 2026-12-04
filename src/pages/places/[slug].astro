@@ -1,0 +1,35 @@
+---
+import Base from '../../layouts/Base.astro'; import Img from '../../components/Img.astro';
+import { featuredPlaces } from '../../data/featured-places';
+export function getStaticPaths() { return featuredPlaces.map(p => ({ params: { slug: p.slug }, props: { p } })); }
+const { p } = Astro.props;
+const others = featuredPlaces.filter(x => x.slug !== p.slug).slice(0, 3);
+---
+<Base title={p.name_th} description={p.summary} active="places">
+  <section class="page-hero"><div class="wrap">
+    <nav class="crumbs" aria-label="breadcrumb"><a href="/">หน้าแรก</a> / <a href="/#places">สถานที่แนะนำ</a> / {p.name_th}</nav>
+    <h1>{p.name_th}</h1><p>{p.name_en} · อ.{p.district_th}</p>
+  </div></section>
+  <div class="wrap"><div class="detail-grid">
+    <div style="display:grid;gap:18px;align-content:start">
+      <div class="detail-media"><Img id={p.imageId} crop={p.crop} eager sizes="(min-width:900px) 56vw, 92vw" /></div>
+      <div class="prose" style="padding:0">{p.detail.map(t => <p>{t}</p>)}</div>
+    </div>
+    <aside style="display:grid;gap:16px;align-content:start">
+      <dl class="facts">
+        <div><dt>ชื่อสถานที่</dt><dd>{p.name_th}</dd></div>
+        <div><dt>อำเภอ</dt><dd>{p.district_th}</dd></div>
+        <div><dt>สถานะข้อมูล</dt><dd><span class="badge pending_verification">Pending Verification</span></dd></div>
+        <div><dt>แหล่งข้อมูล</dt><dd>รอเพิ่มแหล่งข้อมูลทางการ</dd></div>
+        <div><dt>วันที่ตรวจสอบล่าสุด</dt><dd>ยังไม่ได้ตรวจสอบ</dd></div>
+      </dl>
+      <div class="actions">
+        <a class="btn-line" href={`https://www.openstreetmap.org/search?query=${encodeURIComponent(p.name_th + ' นครพนม')}`} target="_blank" rel="noopener noreferrer">ค้นหาบนแผนที่ ↗</a>
+        <a class="btn-line" href="/report/">แจ้งข้อมูลไม่ถูกต้อง</a>
+      </div>
+    </aside>
+  </div>
+  <div style="padding-bottom:64px"><h2 style="font-size:22px;margin-bottom:16px">สถานที่อื่น ๆ</h2>
+    <ul style="display:flex;flex-wrap:wrap;gap:10px">{others.map(o => <li><a class="btn-line" href={`/places/${o.slug}/`}>{o.name_th}</a></li>)}</ul></div>
+  </div>
+</Base>

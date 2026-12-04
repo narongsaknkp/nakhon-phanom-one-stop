@@ -1,0 +1,78 @@
+---
+import '@fontsource-variable/noto-sans-thai';
+import '@fontsource-variable/noto-serif-thai';
+import '../styles/global.css';
+import { isPreview } from '../data/images';
+interface Props { title?: string; description?: string; noindex?: boolean; active?: string }
+const { title, description = 'ค้นพบธุรกิจ ร้านค้า และบริการในจังหวัดนครพนม รวมข้อมูล 12 อำเภอ 12 หมวดหมู่ บนแพลตฟอร์มเดียว', noindex = false, active = '' } = Astro.props;
+const fullTitle = title ? `${title} | NAKHON PHANOM ONE STOP DESTINATION` : 'NAKHON PHANOM ONE STOP DESTINATION | Discover Local Businesses';
+const nav = [
+  { href: '/', label: 'หน้าแรก', key: 'home' },
+  { href: '/#categories', label: 'หมวดหมู่ธุรกิจ', key: 'categories' },
+  { href: '/#districts', label: 'ค้นหาตามอำเภอ', key: 'districts' },
+  { href: '/#places', label: 'สถานที่แนะนำ', key: 'places' },
+  { href: '/#business-owner', label: 'สำหรับผู้ประกอบการ', key: 'owner' },
+];
+---
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#0b1f3a" />
+  <title>{fullTitle}</title>
+  <meta name="description" content={description} />
+  {noindex && <meta name="robots" content="noindex" />}
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="NAKHON PHANOM ONE STOP DESTINATION" />
+  <meta property="og:title" content={fullTitle} />
+  <meta property="og:description" content={description} />
+  <meta property="og:locale" content="th_TH" />
+  <meta name="twitter:card" content="summary" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <slot name="head" />
+</head>
+<body>
+  <a class="skip-link" href="#main">ข้ามไปยังเนื้อหาหลัก</a>
+  {isPreview && <div class="preview-banner" role="status">PREVIEW BUILD · มีภาพที่ยังเป็น License Pending — ห้าม Deploy ขึ้น Production</div>}
+  <header class="site-header">
+    <a class="brand" href="/" aria-label="NAKHON PHANOM ONE STOP DESTINATION หน้าแรก">
+      <span class="brand-mark" aria-hidden="true"><span>NP</span></span>
+      <span class="brand-copy"><strong>NAKHON PHANOM</strong><small>ONE STOP DESTINATION</small></span>
+    </a>
+    <button class="menu-toggle" type="button" aria-label="เปิดเมนู" aria-expanded="false" aria-controls="site-nav"><span></span><span></span><span></span></button>
+    <nav class="site-nav" id="site-nav" aria-label="เมนูหลัก">
+      {nav.map(n => <a href={n.href} aria-current={active === n.key ? 'page' : undefined} class={n.key === 'owner' ? 'nav-owner' : undefined}>{n.label}</a>)}
+    </nav>
+  </header>
+
+  <main id="main"><slot /></main>
+
+  <footer class="site-footer">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand brand-light" href="/"><span class="brand-mark" aria-hidden="true"><span>NP</span></span><span class="brand-copy"><strong>NAKHON PHANOM</strong><small>ONE STOP DESTINATION</small></span></a>
+        <p>แพลตฟอร์มค้นพบธุรกิจและบริการท้องถิ่นจังหวัดนครพนม ที่ให้ความสำคัญกับข้อมูลที่มีที่มาและตรวจสอบได้</p>
+        <p class="tagline">Discover • Connect • Promote • Grow</p>
+      </div>
+      <div><h2 class="footer-h">ลิงก์ด่วน</h2><ul>
+        <li><a href="/#categories">หมวดหมู่ธุรกิจ</a></li><li><a href="/#districts">ค้นหาตามอำเภอ</a></li><li><a href="/#places">สถานที่แนะนำ</a></li><li><a href="/#business-owner">สำหรับผู้ประกอบการ</a></li><li><a href="/about/">เกี่ยวกับเรา</a></li></ul></div>
+      <div><h2 class="footer-h">ข้อมูลและนโยบาย</h2><ul>
+        <li><a href="/privacy/">นโยบายความเป็นส่วนตัว</a></li><li><a href="/terms/">เงื่อนไขการใช้งาน</a></li><li><a href="/image-credits/">เครดิตภาพ</a></li><li><a href="/report/">แจ้งข้อมูลไม่ถูกต้อง</a></li></ul></div>
+      <div><h2 class="footer-h">ติดต่อ</h2><p class="footer-note">ช่องทางติดต่ออย่างเป็นทางการจะประกาศเมื่อพร้อมให้บริการ<br /><a href="/contact/">ดูหน้าติดต่อ →</a></p></div>
+    </div>
+    <div class="footer-bottom"><span>© 2026 NAKHON PHANOM ONE STOP DESTINATION</span><span>MADE FOR LOCAL GROWTH IN NAKHON PHANOM, THAILAND</span></div>
+  </footer>
+
+  <script is:inline>
+    (function () {
+      var btn = document.querySelector('.menu-toggle'), nav = document.getElementById('site-nav');
+      if (!btn || !nav) return;
+      function set(open) { btn.setAttribute('aria-expanded', String(open)); btn.setAttribute('aria-label', open ? 'ปิดเมนู' : 'เปิดเมนู'); nav.classList.toggle('open', open); }
+      btn.addEventListener('click', function () { set(btn.getAttribute('aria-expanded') !== 'true'); });
+      nav.addEventListener('click', function (e) { if (e.target.closest('a')) set(false); });
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape') set(false); });
+    })();
+  </script>
+</body>
+</html>

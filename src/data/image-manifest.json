@@ -1,0 +1,377 @@
+{
+ "schema_version": 2,
+ "generated": "2026-12-03",
+ "publish_gate": "ภาพทุกไฟล์เป็น License Pending: Production จะใช้ภาพประกอบต้นฉบับ (placeholder) แทน จนกว่า license_status จะเป็น \"Cleared\" และย้ายไฟล์ไปที่ public/images/<folder>/",
+ "hero": {
+  "selected": "A",
+  "image_id": "third-friendship-bridge-sunrise",
+  "desktop": "hero/hero-a-bridge-sunrise-desktop.webp",
+  "mobile": "hero/hero-a-bridge-sunrise-mobile.webp",
+  "desktop_size": [
+   1920,
+   1080
+  ],
+  "mobile_size": [
+   900,
+   1200
+  ],
+  "placeholder_desktop": "/images/placeholders/hero-desktop.svg",
+  "placeholder_mobile": "/images/placeholders/hero-mobile.svg",
+  "note": "เจ้าของโครงการเลือก Hero A (pic09) — ไม่ระบุสถานที่ของ pic06 จนกว่าจะตรวจสอบได้"
+ },
+ "images": [
+  {
+   "id": "third-friendship-bridge-sunrise",
+   "original_filename": "nkp-pic09.jpeg",
+   "pending_path": "pending-license/originals/nkp-pic09.jpeg",
+   "category": "landmarks",
+   "subject_th": "สะพานมิตรภาพไทย–ลาว แห่งที่ 3",
+   "subject_en": "Third Thai–Lao Friendship Bridge",
+   "location": "สะพานมิตรภาพไทย–ลาว แห่งที่ 3 (นครพนม–คำม่วน)",
+   "district": "เมืองนครพนม",
+   "description_th": "สะพานข้ามแม่น้ำโขงพร้อมเสาประดับสีทองทั้งสองฝั่ง ยามเช้าตรู่ มีเทือกเขาเป็นฉากหลัง",
+   "alt_th": "สะพานมิตรภาพไทย–ลาว แห่งที่ 3 ยามรุ่งอรุณ เสาประดับสีทองสองต้นและเทือกเขาเบื้องหลัง",
+   "source": "ภาพจากเว็บไซต์/แหล่งค้นหาภาพ ผ่านเจ้าของโครงการ — ยังไม่ทราบแหล่งที่มาต้นทางและสิทธิ์ใช้งาน",
+   "license": "License Pending",
+   "license_status": "Pending",
+   "photographer_credit": "ไม่ทราบ — รอข้อมูลจากเจ้าของโครงการ",
+   "identification_confidence": "เจ้าของโครงการยืนยันแล้ว",
+   "verification_status": "เจ้าของโครงการยืนยันสถานที่ (2026-12-03)",
+   "owner_confirmed_location": true,
+   "folder": "landmarks",
+   "variants": {
+    "w": [
+     640,
+     1024,
+     1600
+    ],
+    "h": [
+     360,
+     576,
+     900
+    ],
+    "map": {
+     "640": "landmarks/third-friendship-bridge-sunrise-640.webp",
+     "1024": "landmarks/third-friendship-bridge-sunrise-1024.webp",
+     "1600": "landmarks/third-friendship-bridge-sunrise-1600.webp"
+    }
+   },
+   "aspect": "16:9",
+   "placeholder": "/images/placeholders/ph-bridge.svg",
+   "recommended_usage": [
+    "hero-option-A",
+    "featured-place:third-friendship-bridge"
+   ],
+   "used_in": [
+    "hero:A (desktop+mobile)",
+    "featured-place:third-friendship-bridge (ครอปใกล้เสาประดับ)"
+   ],
+   "notes": "ใช้ซ้ำ 2 จุด ตามที่เจ้าของโครงการเลือก Hero A (Hero + การ์ดสถานที่) — การ์ดใช้การครอปต่างจาก Hero"
+  },
+  {
+   "id": "phaya-si-sattanakharat-plaza-aerial",
+   "original_filename": "nkp-pic02.jpeg",
+   "pending_path": "pending-license/originals/nkp-pic02.jpeg",
+   "category": "mekong",
+   "subject_th": "ลานพญาศรีสัตตนาคราช ริมแม่น้ำโขง",
+   "subject_en": "Phaya Si Satta Nakharat Plaza, Mekong riverfront",
+   "location": "ลานพญาศรีสัตตนาคราช ริมแม่น้ำโขง จ.นครพนม",
+   "district": "เมืองนครพนม",
+   "description_th": "ภาพมุมสูงลานพญาศรีสัตตนาคราชริมแม่น้ำโขง เห็นถนนริมน้ำและตัวเมือง",
+   "alt_th": "ภาพมุมสูงลานพญาศรีสัตตนาคราช ริมแม่น้ำโขง นครพนม พร้อมถนนริมน้ำและอาคารบ้านเรือน",
+   "source": "ภาพจากเว็บไซต์/แหล่งค้นหาภาพ ผ่านเจ้าของโครงการ — ยังไม่ทราบแหล่งที่มาต้นทางและสิทธิ์ใช้งาน",
+   "license": "License Pending",
+   "license_status": "Pending",
+   "photographer_credit": "ไม่ทราบ — รอข้อมูลจากเจ้าของโครงการ",
+   "identification_confidence": "เจ้าของโครงการยืนยันแล้ว",
+   "verification_status": "เจ้าของโครงการยืนยันสถานที่ (2026-12-03)",
+   "owner_confirmed_location": true,
+   "folder": "mekong",
+   "variants": {
+    "w": [
+     640,
+     1020
+    ],
+    "h": [
+     427,
+     680
+    ],
+    "map": {
+     "640": "mekong/phaya-si-sattanakharat-plaza-aerial-640.webp",
+     "1020": "mekong/phaya-si-sattanakharat-plaza-aerial-1020.webp"
+    }
+   },
+   "aspect": "3:2",
+   "placeholder": "/images/placeholders/ph-riverfront.svg",
+   "recommended_usage": [
+    "featured-place",
+    "district:เมืองนครพนม"
+   ],
+   "used_in": [
+    "featured-place:phaya-si-sattanakharat-plaza",
+    "district:เมืองนครพนม (ครอปต่างกัน)"
+   ],
+   "notes": "ความละเอียดต้นฉบับต่ำ (1020 px) — ไม่ควรขยายเกิน 1020 px. ใช้ซ้ำ 2 จุด เพราะเมืองนครพนมไม่มีภาพที่ไม่ซ้ำเหลืออยู่"
+  },
+  {
+   "id": "phra-that-phanom-gate-01",
+   "original_filename": "nkp-pic03.jpeg",
+   "pending_path": "pending-license/originals/nkp-pic03.jpeg",
+   "category": "landmarks",
+   "subject_th": "พระธาตุพนมวรมหาวิหาร",
+   "subject_en": "Phra That Phanom Woramahawihan",
+   "location": "วัดพระธาตุพนมวรมหาวิหาร",
+   "district": "ธาตุพนม",
+   "description_th": "องค์พระธาตุพนมสีขาวทอง ถ่ายผ่านบานประตูลายแกะสลักสีทอง ท้องฟ้าสดใส",
+   "alt_th": "องค์พระธาตุพนมสีขาวทองมองผ่านบานประตูลายแกะสลักสีทอง ท้องฟ้าสีฟ้าและก้อนเมฆ",
+   "source": "ภาพจากเว็บไซต์/แหล่งค้นหาภาพ ผ่านเจ้าของโครงการ — ยังไม่ทราบแหล่งที่มาต้นทางและสิทธิ์ใช้งาน",
+   "license": "License Pending",
+   "license_status": "Pending",
+   "photographer_credit": "ไม่ทราบ — รอข้อมูลจากเจ้าของโครงการ",
+   "identification_confidence": "สูง (ระบุจากสถาปัตยกรรมเฉพาะตัว)",
+   "verification_status": "ระบุโดยการตรวจสอบภาพ — รอเจ้าของโครงการยืนยัน",
+   "owner_confirmed_location": false,
+   "folder": "landmarks",
+   "variants": {
+    "w": [
+     640,
+     1024,
+     1600
+    ],
+    "h": [
+     427,
+     682,
+     1066
+    ],
+    "map": {
+     "640": "landmarks/phra-that-phanom-gate-01-640.webp",
+     "1024": "landmarks/phra-that-phanom-gate-01-1024.webp",
+     "1600": "landmarks/phra-that-phanom-gate-01-1600.webp"
+    }
+   },
+   "aspect": "3:2",
+   "placeholder": "/images/placeholders/ph-stupa.svg",
+   "recommended_usage": [
+    "featured-place:phra-that-phanom"
+   ],
+   "used_in": [
+    "featured-place:phra-that-phanom"
+   ],
+   "notes": ""
+  },
+  {
+   "id": "phra-that-phanom-gate-02",
+   "original_filename": "nkp-pic07.jpeg",
+   "pending_path": "pending-license/originals/nkp-pic07.jpeg",
+   "category": "landmarks",
+   "subject_th": "พระธาตุพนมวรมหาวิหาร (อีกมุม)",
+   "subject_en": "Phra That Phanom Woramahawihan (alt view)",
+   "location": "วัดพระธาตุพนมวรมหาวิหาร",
+   "district": "ธาตุพนม",
+   "description_th": "องค์พระธาตุพนมกับท้องฟ้าครึ้มฝน มองผ่านบานประตูลายทอง เห็นวิหารด้านซ้าย",
+   "alt_th": "องค์พระธาตุพนมและวิหารสีทอง มองผ่านบานประตูลายทองแดง ท้องฟ้ามีเมฆครึ้ม",
+   "source": "ภาพจากเว็บไซต์/แหล่งค้นหาภาพ ผ่านเจ้าของโครงการ — ยังไม่ทราบแหล่งที่มาต้นทางและสิทธิ์ใช้งาน",
+   "license": "License Pending",
+   "license_status": "Pending",
+   "photographer_credit": "ไม่ทราบ — รอข้อมูลจากเจ้าของโครงการ",
+   "identification_confidence": "สูง (ระบุจากสถาปัตยกรรมเฉพาะตัว)",
+   "verification_status": "ระบุโดยการตรวจสอบภาพ — รอเจ้าของโครงการยืนยัน",
+   "owner_confirmed_location": false,
+   "folder": "landmarks",
+   "variants": {
+    "w": [
+     640,
+     1024,
+     1600
+    ],
+    "h": [
+     427,
+     683,
+     1067
+    ],
+    "map": {
+     "640": "landmarks/phra-that-phanom-gate-02-640.webp",
+     "1024": "landmarks/phra-that-phanom-gate-02-1024.webp",
+     "1600": "landmarks/phra-that-phanom-gate-02-1600.webp"
+    }
+   },
+   "aspect": "3:2",
+   "placeholder": "/images/placeholders/ph-stupa.svg",
+   "recommended_usage": [
+    "district:ธาตุพนม"
+   ],
+   "used_in": [
+    "district:ธาตุพนม"
+   ],
+   "notes": ""
+  },
+  {
+   "id": "st-anna-nong-saeng-church-aerial",
+   "original_filename": "nkp-pic04.jpeg",
+   "pending_path": "pending-license/originals/nkp-pic04.jpeg",
+   "category": "landmarks",
+   "subject_th": "โบสถ์นักบุญอันนา หนองแสง",
+   "subject_en": "Saint Anna Nong Saeng Church",
+   "location": "ต.หนองแสง ถนนสุนทรวิจิตร",
+   "district": "เมืองนครพนม",
+   "description_th": "ภาพถ่ายมุมสูงของโบสถ์หอคู่ มีสะพานโค้งเชื่อมระหว่างหอ",
+   "alt_th": "ภาพมุมสูงโบสถ์นักบุญอันนา หนองแสง หอคู่สีเทาขาว",
+   "source": "ภาพจากเว็บไซต์/แหล่งค้นหาภาพ ผ่านเจ้าของโครงการ — ยังไม่ทราบแหล่งที่มาต้นทางและสิทธิ์ใช้งาน",
+   "license": "License Pending",
+   "license_status": "Pending",
+   "photographer_credit": "ไม่ทราบ — รอข้อมูลจากเจ้าของโครงการ",
+   "identification_confidence": "สูง",
+   "verification_status": "ระบุโดยการตรวจสอบภาพ — รอเจ้าของโครงการยืนยัน",
+   "owner_confirmed_location": false,
+   "folder": "landmarks",
+   "variants": {
+    "w": [
+     640,
+     1024,
+     1600
+    ],
+    "h": [
+     360,
+     576,
+     899
+    ],
+    "map": {
+     "640": "landmarks/st-anna-nong-saeng-church-aerial-640.webp",
+     "1024": "landmarks/st-anna-nong-saeng-church-aerial-1024.webp",
+     "1600": "landmarks/st-anna-nong-saeng-church-aerial-1600.webp"
+    }
+   },
+   "aspect": "16:9",
+   "placeholder": "/images/placeholders/ph-church.svg",
+   "recommended_usage": [
+    "featured-place:st-anna-nong-saeng"
+   ],
+   "used_in": [
+    "featured-place:st-anna-nong-saeng"
+   ],
+   "notes": ""
+  },
+  {
+   "id": "vietnamese-memorial-clock-tower-dusk",
+   "original_filename": "nkp-pic05.jpeg",
+   "pending_path": "pending-license/originals/nkp-pic05.jpeg",
+   "category": "landmarks",
+   "subject_th": "หอนาฬิกาเวียดนามอนุสรณ์",
+   "subject_en": "Vietnamese Memorial Clock Tower",
+   "location": "หอนาฬิกาเวียดนามอนุสรณ์ กลางเมืองนครพนม",
+   "district": "เมืองนครพนม",
+   "description_th": "หอนาฬิกาประดับไฟยามพลบค่ำ ถนนเปียกฝน",
+   "alt_th": "หอนาฬิกาเวียดนามอนุสรณ์ประดับไฟสีทองยามพลบค่ำ ท่ามกลางอาคารเก่าและแสงไฟรถ",
+   "source": "ภาพจากเว็บไซต์/แหล่งค้นหาภาพ ผ่านเจ้าของโครงการ — ยังไม่ทราบแหล่งที่มาต้นทางและสิทธิ์ใช้งาน",
+   "license": "License Pending",
+   "license_status": "Pending",
+   "photographer_credit": "ไม่ทราบ — รอข้อมูลจากเจ้าของโครงการ",
+   "identification_confidence": "สูง",
+   "verification_status": "ระบุโดยการตรวจสอบภาพ — รอเจ้าของโครงการยืนยัน",
+   "owner_confirmed_location": false,
+   "folder": "landmarks",
+   "variants": {
+    "w": [
+     640,
+     1024,
+     1600
+    ],
+    "h": [
+     427,
+     683,
+     1067
+    ],
+    "map": {
+     "640": "landmarks/vietnamese-memorial-clock-tower-dusk-640.webp",
+     "1024": "landmarks/vietnamese-memorial-clock-tower-dusk-1024.webp",
+     "1600": "landmarks/vietnamese-memorial-clock-tower-dusk-1600.webp"
+    }
+   },
+   "aspect": "3:2",
+   "placeholder": "/images/placeholders/ph-clock-tower.svg",
+   "recommended_usage": [
+    "featured-place:vietnamese-clock-tower"
+   ],
+   "used_in": [
+    "featured-place:vietnamese-clock-tower"
+   ],
+   "notes": "มีป้ายทะเบียนรถมุมซ้ายล่าง — ควรครอปหรือเบลอก่อนใช้จริง (ใช้ครอปด้านบนในการ์ดแล้ว)"
+  },
+  {
+   "id": "mekong-sunrise-pier",
+   "original_filename": "nkp-pic06.jpeg",
+   "pending_path": "pending-license/originals/nkp-pic06.jpeg",
+   "category": "unidentified",
+   "subject_th": "พระอาทิตย์ขึ้นเหนือแม่น้ำโขง (ท่าเรือ)",
+   "subject_en": "Sunrise over the Mekong (pier)",
+   "location": "ไม่ทราบสถานที่ถ่าย — ยังไม่ระบุ",
+   "district": "ไม่ยืนยัน",
+   "description_th": "พระอาทิตย์ขึ้นเหนือแม่น้ำ มีเรือจอดที่ท่าเรือ",
+   "alt_th": "พระอาทิตย์ขึ้นเหนือแม่น้ำ ท้องฟ้าสีส้มทอง และเรือจอดที่ท่า",
+   "source": "ภาพจากเว็บไซต์/แหล่งค้นหาภาพ ผ่านเจ้าของโครงการ — ยังไม่ทราบแหล่งที่มาต้นทางและสิทธิ์ใช้งาน",
+   "license": "License Pending",
+   "license_status": "Pending",
+   "photographer_credit": "ไม่ทราบ — รอข้อมูลจากเจ้าของโครงการ",
+   "identification_confidence": "ต่ำ (สถานที่)",
+   "verification_status": "เจ้าของโครงการยังไม่ทราบสถานที่ — ห้ามระบุชื่อสถานที่",
+   "owner_confirmed_location": false,
+   "folder": "mekong",
+   "variants": {
+    "w": [
+     640,
+     1024,
+     1600
+    ],
+    "h": [
+     427,
+     682,
+     1066
+    ],
+    "map": {
+     "640": "mekong/mekong-sunrise-pier-640.webp",
+     "1024": "mekong/mekong-sunrise-pier-1024.webp",
+     "1600": "mekong/mekong-sunrise-pier-1600.webp"
+    }
+   },
+   "aspect": "3:2",
+   "placeholder": "/images/placeholders/ph-landscape.svg",
+   "recommended_usage": [
+    "hero-option-B (สำรอง — ไม่ใช้งาน)"
+   ],
+   "used_in": [],
+   "notes": "ยังไม่ใช้งานบนเว็บไซต์ (ไม่ใช่ Hero ตามที่เจ้าของโครงการเลือก A)"
+  },
+  {
+   "id": "nkp-pic08-hold",
+   "original_filename": "nkp-pic08.jpeg",
+   "pending_path": "pending-license/originals/nkp-pic08.jpeg",
+   "category": "landmarks",
+   "subject_th": "หอนาฬิกาเวียดนามอนุสรณ์ (อีกมุม)",
+   "subject_en": "Vietnamese Memorial Clock Tower (alt)",
+   "location": "กลางเมืองนครพนม",
+   "district": "เมืองนครพนม",
+   "description_th": "ภาพหอนาฬิกาอีกมุม เห็นป้ายทะเบียนรถชัดเจน",
+   "alt_th": "—",
+   "source": "ภาพจากเว็บไซต์/แหล่งค้นหาภาพ ผ่านเจ้าของโครงการ — ยังไม่ทราบแหล่งที่มาต้นทางและสิทธิ์ใช้งาน",
+   "license": "License Pending",
+   "license_status": "Pending",
+   "photographer_credit": "ไม่ทราบ — รอข้อมูลจากเจ้าของโครงการ",
+   "identification_confidence": "สูง",
+   "verification_status": "พักการใช้งาน — เห็นป้ายทะเบียนรถ และซ้ำสถานที่กับ pic05",
+   "owner_confirmed_location": false,
+   "folder": "unidentified",
+   "variants": {
+    "w": [],
+    "h": [],
+    "map": {}
+   },
+   "aspect": "3:2",
+   "placeholder": "/images/placeholders/ph-clock-tower.svg",
+   "recommended_usage": [
+    "ไม่ใช้งาน"
+   ],
+   "used_in": [],
+   "notes": "ไม่มีไฟล์ WebP เผยแพร่ — ต้นฉบับเก็บใน pending-license/originals เท่านั้น"
+  }
+ ]
+}

@@ -1,0 +1,26 @@
+---
+import Base from '../../layouts/Base.astro'; import PageHero from '../../components/PageHero.astro';
+import { clearedImages, isPreview, pendingCount } from '../../data/images';
+import manifest from '../../data/image-manifest.json';
+const pending = isPreview ? manifest.images : [];
+---
+<Base title="เครดิตภาพ" description="เครดิตและสิทธิ์การใช้งานภาพบน NAKHON PHANOM ONE STOP DESTINATION">
+  <PageHero title="เครดิตภาพ" crumb="เครดิตภาพ" lead="เราเผยแพร่เฉพาะภาพที่ยืนยันสิทธิ์การใช้งานแล้ว" />
+  <div class="wrap"><div class="prose" style="max-width:none">
+    {clearedImages.length === 0 && (
+      <p>ขณะนี้ภาพประกอบบนเว็บไซต์เป็นงานออกแบบกราฟิกต้นฉบับของโครงการ (ติดป้าย “ภาพประกอบชั่วคราว”) เมื่อยืนยันสิทธิ์ภาพถ่ายสถานที่จริงของนครพนมได้ จะนำมาแทนที่พร้อมระบุเครดิตผู้ถ่ายภาพในหน้านี้</p>
+    )}
+    {clearedImages.length > 0 && (
+      <div class="table-scroll"><table><thead><tr><th>ภาพ</th><th>สถานที่</th><th>ผู้ถ่ายภาพ</th><th>แหล่งที่มา</th><th>สิทธิ์</th></tr></thead><tbody>
+        {clearedImages.map(i => <tr><td>{i.original_filename}</td><td>{i.subject_th}</td><td>{i.photographer_credit}</td><td>{i.source}</td><td>{i.license}</td></tr>)}
+      </tbody></table></div>
+    )}
+    {isPreview && (<>
+      <div class="draft-note" role="note">PREVIEW เท่านั้น — รายการภาพ License Pending ({pendingCount} ไฟล์) ไม่แสดงในเวอร์ชัน Production</div>
+      <div class="table-scroll"><table><thead><tr><th>ไฟล์</th><th>สถานที่</th><th>สถานะสิทธิ์</th><th>การยืนยันสถานที่</th></tr></thead><tbody>
+        {pending.map(i => <tr><td>{i.original_filename}</td><td>{i.subject_th}</td><td>{i.license}</td><td>{i.verification_status}</td></tr>)}
+      </tbody></table></div>
+    </>)}
+    <p>หากคุณเป็นเจ้าของภาพและต้องการให้ระบุเครดิตหรือถอดภาพ โปรดดูที่ <a href="/report/">แจ้งข้อมูลไม่ถูกต้อง</a></p>
+  </div></div>
+</Base>

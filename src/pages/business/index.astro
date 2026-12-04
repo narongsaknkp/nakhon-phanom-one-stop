@@ -1,0 +1,58 @@
+---
+import Base from '../../layouts/Base.astro';
+---
+<Base title="รายละเอียดธุรกิจ" noindex description="รายละเอียดธุรกิจ แหล่งข้อมูล และสถานะการตรวจสอบ">
+  <section class="page-hero"><div class="wrap">
+    <nav class="crumbs" aria-label="breadcrumb"><a href="/">หน้าแรก</a> / <a href="/#discover">ค้นหาธุรกิจ</a> / รายละเอียด</nav>
+    <h1 id="biz-name">รายละเอียดธุรกิจ</h1><p id="biz-sub"></p>
+  </div></section>
+  <div class="wrap"><div class="prose" id="biz-root" style="max-width:none" aria-live="polite">
+    <div class="empty-state"><h3>กำลังโหลดข้อมูล…</h3></div>
+  </div></div>
+  <script>
+    import { fetchPlaces, el, badge, safeUrl } from '../../lib/directory';
+    const root = document.getElementById('biz-root')!;
+    const slug = new URLSearchParams(location.search).get('slug');
+    function notFound() {
+      root.replaceChildren();
+      const b = el('div', 'empty-state');
+      b.append(el('h3', undefined, 'ไม่พบข้อมูลธุรกิจ'), el('p', undefined, 'ธุรกิจนี้อาจยังไม่เผยแพร่ หรือลิงก์ไม่ถูกต้อง ระบบจะแสดงเฉพาะธุรกิจที่ผ่านการตรวจสอบและเผยแพร่แล้ว'));
+      const a = el('a', 'btn-line', '← กลับไปค้นหาธุรกิจ'); a.href = '/#discover'; b.append(a); root.append(b);
+    }
+    (async () => {
+      if (!slug) return notFound();
+      const { places } = await fetchPlaces(slug);
+      const p = places[0]; if (!p) return notFound();
+      document.title = `${p.name_th} | NAKHON PHANOM ONE STOP DESTINATION`;
+      document.getElementById('biz-name')!.textContent = p.name_th;
+      document.getElementById('biz-sub')!.textContent = [p.name_en, p.category?.name_th, p.district?.name_th && `อ.${p.district.name_th}`].filter(Boolean).join(' · ');
+      root.replaceChildren();
+      const wrap = el('div', 'detail-grid'); wrap.style.padding = '0';
+      const main = el('div'); main.style.cssText = 'display:grid;gap:16px;align-content:start';
+      main.append(badge(p.status)); if (p.description_th) main.append(el('p', undefined, p.description_th));
+      const side = el('div'); side.style.cssText = 'display:grid;gap:16px;align-content:start';
+      const facts = el('dl', 'facts');
+      const add = (k: string, v?: string | null) => { if (!v) return; const d = el('div'); d.append(el('dt', undefined, k), el('dd', undefined, v)); facts.append(d); };
+      add('ประเภทกิจการ', p.category?.name_th); add('อำเภอ', p.district?.name_th); add('ที่อยู่', p.address_th); add('โทรศัพท์', p.phone);
+      add('อัปเดตล่าสุด', p.updated_at ? new Date(p.updated_at).toLocaleDateString('th-TH') : null);
+      const actions = el('div', 'actions');
+      if (p.phone) { const a = el('a', 'btn-line', 'โทร'); a.href = `tel:${p.phone.replace(/[^\d+]/g, '')}`; actions.append(a); }
+      if (p.lat != null && p.lng != null) { const a = el('a', 'btn-line', 'ดูบนแผนที่ ↗'); a.href = `https://www.openstreetmap.org/?mlat=${p.lat}&mlon=${p.lng}#map=17/${p.lat}/${p.lng}`; a.target = '_blank'; a.rel = 'noopener noreferrer'; actions.append(a); }
+      const rep = el('a', 'btn-line', 'แจ้งข้อมูลไม่ถูกต้อง'); rep.href = '/report/'; actions.append(rep);
+      side.append(facts, actions); wrap.append(main, side); root.append(wrap);
+      // Trust block: source, URL, last verified, reviewer, status
+      root.append(el('h2', undefined, 'แหล่งข้อมูลและการตรวจสอบ'));
+      if (!p.sources.length) { root.append(el('p', undefined, 'ยังไม่มีแหล่งข้อมูลที่บันทึกไว้ — สถานะข้อมูลจึงยังไม่สามารถยืนยันได้')); return; }
+      const sc = el('div', 'table-scroll'), t = el('table'); const head = el('tr');
+      ['Source Name', 'Source URL', 'Last Verified Date', 'Reviewer', 'Data Status'].forEach(h => head.append(el('th', undefined, h)));
+      const thead = el('thead'); thead.append(head); t.append(thead); const tb = el('tbody');
+      for (const s of p.sources) {
+        const r = el('tr'); r.append(el('td', undefined, s.source_name));
+        const u = el('td'); const url = safeUrl(s.source_url); if (url) { const a = el('a', undefined, url); a.href = url; a.target = '_blank'; a.rel = 'noopener noreferrer'; u.append(a); } else u.textContent = '—';
+        r.append(u, el('td', undefined, s.verified_at ? new Date(s.verified_at).toLocaleDateString('th-TH') : 'ยังไม่ระบุ'), el('td', undefined, s.reviewer || 'ไม่ระบุ'));
+        const st = el('td'); st.append(badge(p.status)); r.append(st); tb.append(r);
+      }
+      t.append(tb); sc.append(t); root.append(sc);
+    })();
+  </script>
+</Base>
